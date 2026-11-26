@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="260" height="72" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">funanime</title>
+  <desc id="logoDesc">Geometric play emblem with neko ears in pink, red and yellow beside the word funanime.</desc>
+  <defs>
+    <linearGradient id="funGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcc00"/>
+      <stop offset="0.52" stop-color="#ff2e93"/>
+      <stop offset="1" stop-color="#ff3b30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Neko ears -->
+  <path d="M8 23 L16 2 L27 17 Z" fill="#ff2e93"/>
+  <path d="M38 17 L49 2 L57 23 Z" fill="#ff3b30"/>
+
+  <!-- Emblem face -->
+  <path d="M6 18 H59 V59 H6 Z" fill="#1a1829" stroke="#2e2b45" stroke-width="2"/>
+  <path d="M24 27 L47 38.5 L24 50 Z" fill="url(#funGradient)"/>
+  <rect x="6" y="59" width="53" height="4" fill="#ffcc00"/>
+
+  <!-- Wordmark -->
+  <text x="74" y="47" font-family="Arial Black, Impact, Helvetica, sans-serif" font-size="34" font-weight="900" letter-spacing="-1">
+    <tspan fill="#ffcc00">fun</tspan><tspan fill="#ff2e93">anime</tspan>
+  </text>
+  <rect x="74" y="55" width="152" height="3" fill="#ff3b30"/>
+</svg>

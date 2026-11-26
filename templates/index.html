@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0e17">
+  <meta name="description" content="funanime — fast, open-source anime discovery with official trailers and legal streaming links. No paid APIs, no hosted copyrighted media.">
+  <title>funanime — Legal Anime Discovery</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/funanime_logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to catalog</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/" aria-label="funanime home">
+        <img class="brand__logo" src="{{ url_for('static', filename='images/funanime_logo.svg') }}" alt="funanime" width="104" height="30">
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Search anime by title</label>
+        <span class="search__glyph" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search anime…  (press /)" autocomplete="off" spellcheck="false">
+        <button class="search__clear" id="searchClear" type="button" aria-label="Clear search" hidden>×</button>
+      </form>
+
+      <div class="topbar__actions">
+        <button class="pill pill--list" id="listToggle" type="button" aria-haspopup="dialog">
+          My List <span class="pill__count" id="listCount">0</span>
+        </button>
+        <button class="pill pill--about" id="aboutToggle" type="button">About</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">
+          <span class="hero__rank">#1 TRENDING</span>
+          <span class="tag tag--red" id="heroStatus">AIRING</span>
+        </p>
+        <h1 class="hero__title" id="heroTitle">Loading featured anime…</h1>
+        <p class="hero__meta" id="heroMeta"></p>
+        <p class="hero__synopsis" id="heroSynopsis"></p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" id="heroTrailer" type="button">▶ Watch Trailer</button>
+          <button class="btn btn--outline" id="heroList" type="button" aria-pressed="false">+ My List</button>
+        </div>
+      </div>
+      <div class="hero__art">
+        <img id="heroImage" src="" alt="Featured anime poster" width="300" height="450" decoding="async">
+        <span class="hero__score" id="heroScore">★ —</span>
+      </div>
+    </section>
+
+    <nav class="filters" aria-label="Filter anime by category">
+      <button class="pill is-active" type="button" data-category="all">All</button>
+      <button class="pill" type="button" data-category="top_airing">Top Airing</button>
+      <button class="pill" type="button" data-category="movies">Movies</button>
+      <button class="pill pill--accent" type="button" data-category="action">Action</button>
+      <button class="pill pill--accent" type="button" data-category="adventure">Adventure</button>
+      <button class="pill pill--accent" type="button" data-category="comedy">Comedy</button>
+      <button class="pill pill--accent" type="button" data-category="fantasy">Fantasy</button>
+      <button class="pill pill--accent" type="button" data-category="sci-fi">Sci-Fi</button>
+      <button class="pill pill--accent" type="button" data-category="romance">Romance</button>
+    </nav>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <h2 id="catalogTitle">Explore <span id="sectionLabel">Top Airing</span></h2>
+        <p class="status" id="status" role="status">Catalog loading…</p>
+      </div>
+      <div class="grid" id="grid" aria-busy="true"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      funanime · metadata by <a href="https://jikan.moe" target="_blank" rel="noopener noreferrer">Jikan v4</a>
+      · trailers via privacy-friendly YouTube embeds · <strong>zero copyrighted media hosted</strong>.
+    </p>
+    <button class="footer__link" id="footerAbout" type="button">About the developer ↗</button>
+  </footer>
+
+  <!-- Theater / detail modal -->
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--wide" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal__close" type="button" data-close aria-label="Close details">×</button>
+      <div class="player" id="detailPlayer"></div>
+      <div class="detail">
+        <div class="detail__main">
+          <span class="tag tag--red" id="detailType">TV</span>
+          <h2 class="detail__title" id="detailTitle"></h2>
+          <p class="detail__alt" id="detailAlt"></p>
+          <p class="detail__meta" id="detailMeta"></p>
+          <p class="detail__synopsis" id="detailSynopsis"></p>
+          <div class="chips" id="detailGenres"></div>
+        </div>
+        <aside class="detail__side">
+          <div class="score-box">
+            <span class="score-box__value" id="detailScore">—</span>
+            <span class="score-box__label">MAL score</span>
+          </div>
+          <button class="btn btn--pink" id="detailListBtn" type="button" aria-pressed="false">+ My List</button>
+          <h3 class="detail__side-title">Watch legally</h3>
+          <div class="legal" id="detailLegal"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watchlist modal -->
+  <div class="modal" id="listModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="listTitle">
+      <button class="modal__close" type="button" data-close aria-label="Close My List">×</button>
+      <h2 class="modal__title" id="listTitle">My List</h2>
+      <p class="modal__hint">Saved privately in this browser via localStorage — no account, no server.</p>
+      <div class="grid grid--list" id="listGrid"></div>
+    </div>
+  </div>
+
+  <!-- Developer bio modal -->
+  <div class="modal" id="aboutModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <button class="modal__close" type="button" data-close aria-label="Close about">×</button>
+      <h2 class="modal__title" id="aboutTitle">About the developer</h2>
+      <p class="about__name">Raj Gautam <span>— Open Source Lover</span></p>
+      <p class="about__bio">
+        Hi! I'm Raj Gautam, a Linux enthusiast (Pop!_OS) and open-source developer passionate about
+        building lightweight, fast and accessible web applications and cybersecurity tools. I believe
+        great software should run smoothly on any hardware without bloat.
+      </p>
+      <ul class="about__links">
+        <li><a href="https://github.com/Rg100152" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></li>
+        <li><a href="https://github.com/Rg100152/funanime" target="_blank" rel="noopener noreferrer">funanime repository ↗</a></li>
+      </ul>
+      <p class="about__note">
+        Keyboard shortcuts: <kbd>/</kbd> focus search · <kbd>Esc</kbd> close · <kbd>M</kbd> My List
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.FUNANIME_INITIAL = {{ initial_anime | tojson }};
+    window.FUNANIME_OFFLINE = {{ 'true' if offline_mode else 'false' }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
